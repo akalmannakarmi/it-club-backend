@@ -3,7 +3,7 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
-from .views import RegisterView, UserListView, UserDetailView
+from .views import RegisterView, UserListView, UserDetailView, UserSelfView
 
 urlpatterns = [
     path("register/", RegisterView.as_view(), name="register"),
@@ -11,4 +11,5 @@ urlpatterns = [
     path("refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("users/", UserListView.as_view()),
     path("users/<int:pk>/", UserDetailView.as_view()),
+    path("users/me/", UserSelfView.as_view()),
 ]

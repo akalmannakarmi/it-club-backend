@@ -30,6 +30,8 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "secretkey_here")
 DEBUG = os.environ.get("DEBUG", "TRUE").lower() == "true"
 
 ALLOWED_HOSTS = [] + os.environ.get("ALLOWED_HOSTS", "").split(",")
+CORS_ALLOWED_ORIGINS = [] + \
+    os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
 
 
 # Application definition
@@ -42,6 +44,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
 
     # DRF apps
+    "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt",
 
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
